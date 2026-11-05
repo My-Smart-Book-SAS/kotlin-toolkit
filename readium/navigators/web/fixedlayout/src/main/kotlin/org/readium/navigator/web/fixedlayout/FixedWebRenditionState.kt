@@ -188,7 +188,17 @@ public class FixedWebRenditionState internal constructor(
                 navigationDelegate,
                 layoutDelegate,
                 decorationDelegate,
-                selectionDelegate
+                // The selection delegate is created again with each layout (spreads or not, a new pager): asked
+                // for the selection, the controller must look at the current one, which the spreads fill, not the
+                // one of its creation, which stayed empty (no selection ever seen in a fixed layout).
+                object : SelectionController<FixedWebSelectionLocation> {
+                    override suspend fun currentSelection(): Selection<FixedWebSelectionLocation>? =
+                        selectionDelegate.currentSelection()
+
+                    override fun clearSelection() {
+                        selectionDelegate.clearSelection()
+                    }
+                }
             )
         navigationDelegate.updateLocation(location)
     }
@@ -200,7 +210,7 @@ public class FixedWebRenditionController internal constructor(
     private val navigationDelegate: FixedNavigationDelegate,
     layoutDelegate: FixedLayoutDelegate,
     decorationDelegate: FixedDecorationDelegate,
-    selectionDelegate: FixedSelectionDelegate,
+    selectionDelegate: SelectionController<FixedWebSelectionLocation>,
 ) : NavigationController<FixedWebLocation, FixedWebGoLocation> by navigationDelegate,
     OverflowController by navigationDelegate,
     SettingsController<FixedWebSettings> by layoutDelegate,

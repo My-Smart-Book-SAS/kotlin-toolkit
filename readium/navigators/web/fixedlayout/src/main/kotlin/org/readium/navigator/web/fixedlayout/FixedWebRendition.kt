@@ -96,8 +96,6 @@ public fun FixedWebRendition(
 
         val layoutNow = state.layoutDelegate.layout.value
 
-        val selectionDelegateNow = state.selectionDelegate
-
         val layoutDirectionNow =
             state.layoutDelegate.overflow.value.readingProgression.toLayoutDirection()
 
@@ -219,7 +217,7 @@ public fun FixedWebRendition(
                                 }
                             },
                             actionModeCallback = textSelectionActionModeCallback,
-                            onSelectionApiChanged = { selectionDelegateNow.selectionApis[index] = it },
+                            onSelectionApiChanged = { state.selectionDelegate.selectionApis[index] = it },
                             state = spreadState,
                             scrollState = scrollStates[index],
                             backgroundColor = backgroundColor,
@@ -265,7 +263,7 @@ public fun FixedWebRendition(
                                 }
                             },
                             actionModeCallback = textSelectionActionModeCallback,
-                            onSelectionApiChanged = { selectionDelegateNow.selectionApis[index] = it },
+                            onSelectionApiChanged = { state.selectionDelegate.selectionApis[index] = it },
                             state = spreadState,
                             scrollState = scrollStates[index],
                             backgroundColor = backgroundColor,
