@@ -44,4 +44,10 @@ public data class ReflowableWebSettings(
     val verticalText: Boolean,
     val visitedColor: Color,
     val wordSpacing: Double?,
+    /**
+     * Custom CSS properties set on the root element of every resource, next to the ReadiumCSS ones, e.g.
+     * `--msb-bi-orig-display` to `none`. They are applied again whenever the settings change, so an app stylesheet
+     * reading them with `var()` follows live. My Smart Book addition (bilingual editions, 11/12/2026).
+     */
+    val cssVariables: Map<String, String> = emptyMap(),
 ) : Settings
