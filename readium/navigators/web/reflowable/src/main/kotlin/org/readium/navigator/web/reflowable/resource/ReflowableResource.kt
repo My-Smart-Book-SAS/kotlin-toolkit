@@ -291,8 +291,20 @@ internal fun ReflowableResource(
                                         }
                                     }
                                     offset?.let { offset ->
+                                        val offsetPx = with(density) { offset.dp.roundToPx() }
+                                        // MSB: in vertical scroll mode, the target of a link (a footnote, or the
+                                        // note call when coming back from it) is put about 40 % down the screen
+                                        // rather than against its top edge, so that it is easy to spot.
+                                        val centeredShift =
+                                            if (scroll && orientation == Orientation.Vertical &&
+                                                pendingLocation is ReflowableResourceLocation.HtmlId
+                                            ) {
+                                                (webViewState.webView?.height ?: 0) * 2 / 5
+                                            } else {
+                                                0
+                                            }
                                         scrollController.moveToOffset(
-                                            offset = with(density) { offset.dp.roundToPx() },
+                                            offset = (offsetPx - centeredShift).coerceAtLeast(0),
                                             snap = !scroll,
                                             orientation = orientation,
                                         )
