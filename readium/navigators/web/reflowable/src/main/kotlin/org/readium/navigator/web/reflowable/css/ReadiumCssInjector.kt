@@ -380,7 +380,7 @@ internal fun ReadiumCssInjector.withSettings(settings: ReflowableWebSettings): R
                                 ReadingProgression.RTL -> "vertical-rl"
                             }
                         }
-                )
+                ) + cssVariables
             )
         )
     }
